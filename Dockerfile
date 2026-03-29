@@ -1,9 +1,17 @@
-FROM vllm/vllm-openai:nightly-36735fd77224467e6580f3bd48eb32d4fca8c72e
+FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git \
+    && apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        git \
     && rm -rf /var/lib/apt/lists/*
 
-# Minimal Voxtral TTS runtime: pinned vLLM image + vLLM-Omni support.
-RUN python3 -m pip install --no-cache-dir --upgrade "vllm>=0.18.0" \
-    && python3 -m pip install --no-cache-dir --upgrade "git+https://github.com/vllm-project/vllm-omni.git"
+# Mirror the validated host flow:
+# 1) install latest vLLM
+# 2) install vLLM-Omni from git
+RUN python3 -m pip install --break-system-packages -U vllm \
+    && python3 -m pip install --break-system-packages "git+https://github.com/vllm-project/vllm-omni.git"

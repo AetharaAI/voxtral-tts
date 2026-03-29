@@ -2,6 +2,11 @@
 
 Internal-only Voxtral TTS provider container for AetherVoice-X.
 
+This container mirrors the proven host flow:
+- `pip install -U vllm`
+- `pip install git+https://github.com/vllm-project/vllm-omni.git`
+- `vllm serve <model> --omni`
+
 ## Security posture
 - No published host port in `docker-compose.yml`
 - Service is reachable only on Docker mesh alias `voxtral-tts-provider`
