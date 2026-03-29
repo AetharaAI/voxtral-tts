@@ -14,13 +14,14 @@ services:
       TRANSFORMERS_CACHE: ${TRANSFORMERS_CACHE:-/hf-cache/transformers}
       NVIDIA_VISIBLE_DEVICES: ${VOXTRAL_TTS_GPU_IDS:-0}
       CUDA_VISIBLE_DEVICES: "0"
+      CC: ${VOXTRAL_TTS_CC:-gcc}
+      CXX: ${VOXTRAL_TTS_CXX:-g++}
       NVIDIA_DRIVER_CAPABILITIES: ${VOXTRAL_TTS_NVIDIA_DRIVER_CAPABILITIES:-compute,utility}
     command: >
       vllm serve ${VOXTRAL_TTS_MODEL_ALIAS:-/mnt/aetherpro/models/audio/mistralai/Voxtral-4B-TTS-2603}
       --omni
       --host 0.0.0.0
       --port ${VOXTRAL_TTS_UPSTREAM_PORT:-8000}
-      --enforce-eager
     volumes:
       - ${HOST_MODEL_ROOT:-/mnt/aetherpro/models}:/mnt/aetherpro/models:ro
       - ${HOST_HF_CACHE_ROOT:-/mnt/aetherpro/hf-cache}:${HF_HOME:-/hf-cache}
