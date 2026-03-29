@@ -6,6 +6,7 @@ This container mirrors the proven host flow:
 - `pip install -U vllm`
 - `pip install git+https://github.com/vllm-project/vllm-omni.git`
 - `vllm serve <model> --omni`
+- plus `--enforce-eager` to avoid known torch.compile startup crashes on this lane.
 
 ## Security posture
 - No published host port in `docker-compose.yml`

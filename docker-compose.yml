@@ -20,6 +20,7 @@ services:
       --omni
       --host 0.0.0.0
       --port ${VOXTRAL_TTS_UPSTREAM_PORT:-8000}
+      --enforce-eager
     volumes:
       - ${HOST_MODEL_ROOT:-/mnt/aetherpro/models}:/mnt/aetherpro/models:ro
       - ${HOST_HF_CACHE_ROOT:-/mnt/aetherpro/hf-cache}:${HF_HOME:-/hf-cache}
